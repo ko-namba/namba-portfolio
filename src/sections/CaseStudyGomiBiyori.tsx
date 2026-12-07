@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { onLinkClick, pathFor } from '../routes'
 import './CaseStudyGomiBiyori.css'
 
 const IMG = '/works/gomi-biyori'
@@ -22,11 +23,7 @@ const widgets = [
 
 type LightboxItem = { src: string; caption: string }
 
-interface Props {
-  onBack: () => void
-}
-
-function CaseStudyGomiBiyori({ onBack }: Props) {
+function CaseStudyGomiBiyori() {
   const [lightbox, setLightbox] = useState<LightboxItem | null>(null)
 
   useEffect(() => {
@@ -44,9 +41,9 @@ function CaseStudyGomiBiyori({ onBack }: Props) {
 
   return (
     <article className="case-study">
-      <button type="button" className="case-study-back" onClick={onBack}>
+      <a className="case-study-back" href={pathFor('other')} onClick={onLinkClick}>
         ← Other に戻る
-      </button>
+      </a>
 
       <header className="case-study-hero">
         <span className="case-study-label">UX Case Study</span>

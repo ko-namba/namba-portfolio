@@ -1,12 +1,8 @@
-import { projects, type Project } from '../data/projects'
+import { projects } from '../data/projects'
 import ProjectCard from '../components/ProjectCard'
 import './Coding.css'
 
-interface Props {
-  onOpenCaseStudy: (id: NonNullable<Project['caseStudyId']>) => void
-}
-
-function Other({ onOpenCaseStudy }: Props) {
+function Other() {
   const otherProjects = projects.filter((p) => p.category === 'other')
 
   return (
@@ -25,11 +21,7 @@ function Other({ onOpenCaseStudy }: Props) {
 
       <ul className="coding-list">
         {otherProjects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            onOpenCaseStudy={onOpenCaseStudy}
-          />
+          <ProjectCard key={project.id} project={project} />
         ))}
       </ul>
     </section>

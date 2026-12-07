@@ -1,3 +1,4 @@
+import { onLinkClick, pathFor } from '../routes'
 import './About.css'
 
 function About() {
@@ -71,7 +72,11 @@ function About() {
           >
             AI家計簿アプリ「MoneyMind」
           </a>
-          <a className="about-link" href="#works/gomi-biyori">
+          <a
+            className="about-link"
+            href={pathFor('other', 'gomi-biyori')}
+            onClick={onLinkClick}
+          >
             ごみ日和 ケーススタディ
           </a>
         </p>

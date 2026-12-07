@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
+import { onLinkClick, pathFor } from '../routes'
 import './Header.css'
 
 export type PageId = 'coding' | 'other' | 'about'
@@ -11,17 +12,16 @@ const navItems: { id: PageId; label: string }[] = [
 
 interface HeaderProps {
   currentPage: PageId
-  onNavigate: (page: PageId) => void
 }
 
-function Header({ currentPage, onNavigate }: HeaderProps) {
+function Header({ currentPage }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const closeMenu = () => setIsMenuOpen(false)
 
-  const go = (page: PageId) => {
-    onNavigate(page)
+  const go = (event: MouseEvent<HTMLAnchorElement>) => {
     closeMenu()
+    onLinkClick(event)
   }
 
   useEffect(() => {
@@ -34,14 +34,10 @@ function Header({ currentPage, onNavigate }: HeaderProps) {
   return (
     <header className="header">
       <div className="header-inner">
-        <button
-          type="button"
-          className="header-logo"
-          onClick={() => go('coding')}
-        >
+        <a className="header-logo" href={pathFor('coding')} onClick={go}>
           <span className="header-logo-main">NAMBA KOKI</span>
           <span className="header-logo-sub">portfolio</span>
-        </button>
+        </a>
 
         <div className="header-socials" aria-label="ソーシャルリンク">
           <a
@@ -64,13 +60,14 @@ function Header({ currentPage, onNavigate }: HeaderProps) {
           <ul>
             {navItems.map((item) => (
               <li key={item.id}>
-                <button
-                  type="button"
+                <a
                   className={`header-link${currentPage === item.id ? ' is-active' : ''}`}
-                  onClick={() => go(item.id)}
+                  href={pathFor(item.id)}
+                  aria-current={currentPage === item.id ? 'page' : undefined}
+                  onClick={go}
                 >
                   {item.label}
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -95,13 +92,14 @@ function Header({ currentPage, onNavigate }: HeaderProps) {
         <ul>
           {navItems.map((item) => (
             <li key={item.id}>
-              <button
-                type="button"
+              <a
                 className={`header-link${currentPage === item.id ? ' is-active' : ''}`}
-                onClick={() => go(item.id)}
+                href={pathFor(item.id)}
+                aria-current={currentPage === item.id ? 'page' : undefined}
+                onClick={go}
               >
                 {item.label}
-              </button>
+              </a>
             </li>
           ))}
         </ul>

@@ -1,13 +1,13 @@
 import type { Project } from '../data/projects'
+import { onLinkClick, pathFor } from '../routes'
 import '../sections/Coding.css'
 
 interface Props {
   project: Project
-  onOpenCaseStudy?: (id: NonNullable<Project['caseStudyId']>) => void
 }
 
-function ProjectCard({ project, onOpenCaseStudy }: Props) {
-  const isCaseStudy = Boolean(project.caseStudyId && onOpenCaseStudy)
+function ProjectCard({ project }: Props) {
+  const isCaseStudy = Boolean(project.caseStudyId)
   const media = (
     <>
       <span className="coding-card-media">
@@ -38,13 +38,13 @@ function ProjectCard({ project, onOpenCaseStudy }: Props) {
     <li>
       <article className="coding-card">
         {isCaseStudy ? (
-          <button
-            type="button"
-            className="coding-card-link coding-card-link--button"
-            onClick={() => onOpenCaseStudy?.(project.caseStudyId!)}
+          <a
+            className="coding-card-link"
+            href={pathFor('other', project.caseStudyId)}
+            onClick={onLinkClick}
           >
             {media}
-          </button>
+          </a>
         ) : (
           <a
             className="coding-card-link"
