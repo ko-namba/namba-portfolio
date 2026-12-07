@@ -43,6 +43,10 @@ function About() {
             <span className="about-list-text">Figma / Illustrator / Photoshop / InDesign</span>
           </li>
           <li>
+            <span className="about-list-label">資格</span>
+            <span className="about-list-text">色彩検定2級・UC級</span>
+          </li>
+          <li>
             <span className="about-list-label">UX</span>
             <span className="about-list-text">ごみ日和ケーススタディ</span>
           </li>
