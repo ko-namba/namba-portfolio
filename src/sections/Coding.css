@@ -74,7 +74,12 @@
 
 .coding-card-label {
   font-size: 0.75rem;
+  line-height: 1.6;
   color: var(--color-muted);
+}
+
+.coding-card:has(.coding-card-github) .coding-card-meta {
+  padding-right: 4.5rem;
 }
 
 .coding-card-media {

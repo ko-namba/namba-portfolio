@@ -27,9 +27,7 @@ function ProjectCard({ project }: Props) {
       </span>
       <span className="coding-card-meta">
         <span className="coding-card-title">{project.title}</span>
-        {isCaseStudy && (
-          <span className="coding-card-label">{project.label}</span>
-        )}
+        <span className="coding-card-label">{project.contribution}</span>
       </span>
     </>
   )
