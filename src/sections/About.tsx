@@ -5,17 +5,17 @@ function About() {
   return (
     <section className="about" id="about">
       <h1 className="about-name">難波 昂輝</h1>
-      <p className="about-role">Webプログラマー / React・TypeScript・UX・UIデザイン学習中</p>
+      <p className="about-role">公開されているWeb画面を実装しています</p>
 
       <div className="about-body">
-        <p>Webプログラマーとして、Webサイトの制作や既存Webサイトの運用・改修に取り組んでいます。</p>
-        <p>WordPress・MTサイトの改修や、PHPを使った実装も行っています。</p>
-        <p>デザインの意図をくみ取りつつ、更新しやすく安心して運用できる実装を心がけています。</p>
+        <p>制作会社で、デザイナーのカンプをもとにしたLPの実装と、公開後の改修・運用をしています。</p>
+        <p>担当している技術は HTML / CSS / JavaScript です。WordPress や Movable Type の更新も行っています。</p>
+        <p>余白や、先に読ませる情報の順番など、紙の制作で身につけた判断を画面の実装にも使っています。</p>
         <p>
-          React と TypeScript も独学で学習しており、AI家計簿アプリ「MoneyMind」の制作に取り組んでいます。
+          個人では TypeScript と React で、家計簿アプリ「MoneyMind」を画面からデータ保存まで作って公開しています。
         </p>
         <p>
-          あわせてUX・UIデザインの学習として、ゴミ出し忘れ防止アプリ「ごみ日和」のケーススタディを制作しています。
+          UXの整理として、ゴミ出し忘れ防止アプリ「ごみ日和」のケーススタディもまとめています。
         </p>
       </div>
 
@@ -24,31 +24,27 @@ function About() {
         <ul className="about-list">
           <li>
             <span className="about-list-label">Webページ（LP）</span>
-            <span className="about-list-text">コーディング・実装</span>
+            <span className="about-list-text">カンプからの実装（公開8件）</span>
           </li>
           <li>
-            <span className="about-list-label">フロントエンド</span>
+            <span className="about-list-label">実務の技術</span>
             <span className="about-list-text">HTML / CSS / JavaScript</span>
           </li>
           <li>
-            <span className="about-list-label">CMS / サーバーサイド</span>
-            <span className="about-list-text">WordPress / MT / PHP</span>
+            <span className="about-list-label">CMS</span>
+            <span className="about-list-text">WordPress / Movable Type / PHP</span>
           </li>
           <li>
-            <span className="about-list-label">デザインツール</span>
-            <span className="about-list-text">Figma / Illustrator / Photoshop</span>
+            <span className="about-list-label">個人開発</span>
+            <span className="about-list-text">TypeScript / React / Next.js（MoneyMind）</span>
           </li>
           <li>
-            <span className="about-list-label">学習中</span>
-            <span className="about-list-text">React / TypeScript / UX・UIデザイン（独学）</span>
+            <span className="about-list-label">デザインの理解</span>
+            <span className="about-list-text">Figma / Illustrator / Photoshop / InDesign</span>
           </li>
           <li>
-            <span className="about-list-label">アプリ制作</span>
-            <span className="about-list-text">AI家計簿アプリ「MoneyMind」</span>
-          </li>
-          <li>
-            <span className="about-list-label">UXケーススタディ</span>
-            <span className="about-list-text">ゴミ出し忘れ防止アプリ「ごみ日和」</span>
+            <span className="about-list-label">UX</span>
+            <span className="about-list-text">ごみ日和ケーススタディ</span>
           </li>
         </ul>
       </div>
