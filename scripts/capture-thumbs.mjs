@@ -16,6 +16,9 @@ const targets = [
   },
   { file: 'noukotsu.jpg', url: 'https://www.cleri-net.or.jp/cleri-life/noukotsu/' },
   { file: 'family-funeral.jpg', url: 'https://www.cleri-net.or.jp/cleri-life/family-funeral/' },
+  { file: 'sougi.jpg', url: 'https://www.cleri-net.or.jp/cleri-life/sougi/' },
+  { file: 'souzokuzei.jpg', url: 'https://www.cleri-net.or.jp/cleri-life/souzokuzei/' },
+  { file: 'debandas.jpg', url: 'https://kumikatsu.kobe.coop/debandas/' },
   { file: 'moneymind.jpg', url: 'https://moneymind-ai-zeta.vercel.app' },
 ]
 
