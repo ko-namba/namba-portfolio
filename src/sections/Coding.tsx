@@ -11,8 +11,8 @@ function Coding() {
         <h1 className="coding-title">Webページ（LP）制作</h1>
         <p className="coding-period">制作実績</p>
         <div className="coding-lead">
-          <p>コープこうべ案件を中心に、Webサイトのコーディング・実装をしています。</p>
-          <p>見た目の再現だけでなく、読みやすさや動き、スマホ表示まで意識して仕上げています。</p>
+          <p>コープこうべ向けの公開LPを、デザイナーのカンプから実装しています。</p>
+          <p>担当は HTML / CSS / JavaScript です。スマホ表示と、ボタンを押したあとの動きまで作っています。</p>
         </div>
         <p className="coding-note">※画像をクリックすると、公開中のページへ移動します。</p>
       </header>
