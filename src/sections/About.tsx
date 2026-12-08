@@ -32,7 +32,7 @@ function About() {
           </li>
           <li>
             <span className="about-list-label">個人開発</span>
-            <span className="about-list-text">TypeScript / React / Next.js（MoneyMind）</span>
+            <span className="about-list-text">TypeScript / React / Next.js</span>
           </li>
           <li>
             <span className="about-list-label">デザインの理解</span>
