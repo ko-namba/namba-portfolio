@@ -43,8 +43,8 @@ function About() {
             <span className="about-list-text">色彩検定2級・UC級</span>
           </li>
           <li>
-            <span className="about-list-label">UX</span>
-            <span className="about-list-text">ごみ日和 / yoru-Gohan</span>
+            <span className="about-list-label">個人制作物</span>
+            <span className="about-list-text">ごみ日和 / yoru-Gohan / MoneyMind</span>
           </li>
         </ul>
       </div>
