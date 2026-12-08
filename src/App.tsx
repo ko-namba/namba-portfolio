@@ -11,7 +11,7 @@ import './App.css'
 
 const titles: Record<PageId, string> = {
   coding: 'Namba Koki Portfolio',
-  other: 'その他の制作 | Namba Koki Portfolio',
+  other: '個人制作物 | Namba Koki Portfolio',
   about: 'About | Namba Koki Portfolio',
 }
 

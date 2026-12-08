@@ -13,7 +13,6 @@
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.25;
-  white-space: nowrap;
 }
 
 .coding-period {
@@ -32,6 +31,8 @@
 
 .coding-lead p {
   margin: 0;
+  line-break: strict;
+  overflow-wrap: normal;
 }
 
 @media (min-width: 768px) {

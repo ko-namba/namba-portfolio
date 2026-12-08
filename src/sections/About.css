@@ -14,8 +14,9 @@
 .about-role {
   margin-top: 10px;
   font-size: 0.95rem;
+  line-height: 1.7;
   color: var(--color-muted);
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 .about-body {
@@ -28,6 +29,11 @@
 
 .about-body p {
   margin: 0;
+}
+
+.about-keep {
+  line-break: strict;
+  overflow-wrap: normal;
 }
 
 .about-block {
