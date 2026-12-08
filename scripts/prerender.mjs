@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 const dist = path.resolve('dist')
 const routes = [
   { path: '/', title: 'Namba Koki Portfolio', expect: 'Webページ（LP）制作' },
-  { path: '/other', title: 'その他の制作 | Namba Koki Portfolio', expect: 'その他の制作' },
+  { path: '/other', title: '個人制作物 | Namba Koki Portfolio', expect: '個人制作物' },
   { path: '/about', title: 'About | Namba Koki Portfolio', expect: '難波 昂輝' },
   {
     path: '/works/gomi-biyori',
