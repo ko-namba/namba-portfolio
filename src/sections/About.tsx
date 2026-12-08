@@ -17,6 +17,9 @@ function About() {
         <p>
           UXの整理として、ゴミ出し忘れ防止アプリ「ごみ日和」のケーススタディもまとめています。
         </p>
+        <p>
+          「yoru-Gohan」では、土日に平日5日分を買いだめる人向けに、主菜・副菜・汁物、作り方、買い物リストの画面を自分で設計し、実装しました。
+        </p>
       </div>
 
       <div className="about-block">
@@ -48,7 +51,7 @@ function About() {
           </li>
           <li>
             <span className="about-list-label">UX</span>
-            <span className="about-list-text">ごみ日和ケーススタディ</span>
+            <span className="about-list-text">ごみ日和 / yoru-Gohan</span>
           </li>
         </ul>
       </div>
@@ -78,6 +81,13 @@ function About() {
             onClick={onLinkClick}
           >
             ごみ日和 ケーススタディ
+          </a>
+          <a
+            className="about-link"
+            href={pathFor('other', 'yoru-gohan')}
+            onClick={onLinkClick}
+          >
+            yoru-Gohan ケーススタディ
           </a>
         </p>
       </div>

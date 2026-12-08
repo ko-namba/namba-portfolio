@@ -8,7 +8,7 @@ export interface Project {
   /** 外部サイトのURL（ケーススタディのときは省略可） */
   url?: string
   /** 内部ケーススタディのID（あるとカードからページへ移動） */
-  caseStudyId?: 'gomi-biyori'
+  caseStudyId?: 'gomi-biyori' | 'yoru-gohan'
   /** サムネイル画像（public 配下） */
   image?: string
   /** リポジトリURL（任意） */
@@ -20,6 +20,17 @@ export interface Project {
 
 /** 作品一覧 */
 export const projects: Project[] = [
+  {
+    id: 11,
+    title: 'yoru-Gohan',
+    label: 'UX Prototype',
+    contribution: '課題整理から画面まで自分で制作。主菜・副菜・汁物、作り方、買い物リスト',
+    caseStudyId: 'yoru-gohan',
+    image: '/works/yoru-gohan/thumb.jpg',
+    category: 'other',
+    color: '#24312b',
+    textColor: '#f6f3ec',
+  },
   {
     id: 7,
     title: 'ごみ日和',

@@ -19,8 +19,9 @@ export function redirectLegacyHash() {
 
 export function parseLocation(): LocationState {
   const raw = window.location.pathname.replace(/^\/+|\/+$/g, '')
-  if (raw === 'works/gomi-biyori') {
-    return { page: 'other', caseStudy: 'gomi-biyori' }
+  if (raw === 'works/gomi-biyori' || raw === 'works/yoru-gohan') {
+    const caseStudy = raw.replace('works/', '') as CaseStudyId
+    return { page: 'other', caseStudy }
   }
   if (raw === 'other' || raw === 'about') {
     return { page: raw, caseStudy: null }

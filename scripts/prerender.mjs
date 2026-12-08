@@ -12,6 +12,11 @@ const routes = [
     title: 'ごみ日和 | Namba Koki Portfolio',
     expect: 'ごみ日和',
   },
+  {
+    path: '/works/yoru-gohan',
+    title: 'yoru-Gohan | Namba Koki Portfolio',
+    expect: 'yoru-Gohan',
+  },
 ]
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
