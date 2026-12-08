@@ -1,0 +1,683 @@
+/* ユニバーサルデザイン：本文16px以上、状態は文字でも示す、操作は高さ48px以上 */
+/* 色と文字の太さは、デリッシュキッチンの白地・黄色・細めのゴシックに寄せている */
+
+.case-study-yoru {
+  max-width: var(--content-width);
+}
+
+.case-study-yoru > .case-study-back,
+.case-study-yoru > .case-study-label,
+.case-study-yoru .case-study-hero,
+.case-study-yoru .case-study-section > :not(.yg) {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.case-study-yoru > .case-study-label {
+  display: block;
+}
+
+.case-study-section ol.case-study-principles {
+  margin-top: 16px;
+  padding-left: 0;
+}
+
+.yg {
+  --yg-text: #333;
+  --yg-heading: #222;
+  --yg-line: #eee;
+  --yg-yellow: #ffd200;
+  --yg-ink: #5c4810;
+  container-type: inline-size;
+  margin-top: 28px;
+  padding: 28px 20px 32px;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(34, 34, 34, 0.05);
+  color: var(--yg-text);
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.7;
+  scroll-margin-top: 24px;
+}
+
+.case-study-section .yg h3,
+.case-study-section .yg h4,
+.yg h3,
+.yg h4 {
+  margin: 0;
+  color: var(--yg-heading);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.case-study-section .yg p + p {
+  margin-top: 0;
+}
+
+.case-study-section .yg ul,
+.case-study-section .yg ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-study-section .yg li + li {
+  margin-top: 0;
+}
+
+.yg-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.yg-name {
+  margin: 0;
+  color: var(--yg-heading);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.yg-name::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--yg-yellow);
+}
+
+.yg-desc,
+.yg-fav-status,
+.yg-note-line,
+.yg-today,
+.yg-count,
+.yg-footnote,
+.yg-extra-label {
+  margin: 12px 0 0;
+}
+
+.yg-help-disclosure {
+  margin-top: 16px;
+  border: 1px solid var(--yg-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.yg-help-disclosure summary {
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.yg-help-disclosure .yg-guide {
+  padding: 0 14px 14px;
+}
+
+.case-study-section .yg .yg-guide p {
+  margin: 0;
+}
+
+.case-study-section .yg .yg-guide p + p,
+.yg .yg-guide p + p {
+  margin-top: 0.75em;
+}
+
+.case-study-section .yg .yg-guide ul,
+.yg .yg-guide ul {
+  margin: 8px 0 0;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.case-study-section .yg .yg-guide li + li,
+.yg .yg-guide li + li {
+  margin-top: 0.45em;
+}
+
+.yg-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 8px;
+  color: var(--yg-ink);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.yg-jump:focus-visible {
+  outline: 2px solid var(--yg-ink);
+  outline-offset: 2px;
+}
+
+.yg-menu {
+  margin-top: 8px;
+  scroll-margin-top: 24px;
+}
+
+.yg-course-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.yg-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* 狭い画面では「月曜」「表示中」を1語のまま残す。1文字ずつ折れると曜日が読めない */
+@container (max-width: 559px) {
+  .yg-tabs {
+    gap: 4px;
+  }
+
+  .yg-tab {
+    padding: 8px 2px;
+  }
+}
+
+.yg-tab,
+.yg-select,
+.yg-favorite,
+.yg-delete,
+.yg-add-button,
+.yg-reset-button,
+.yg-reload {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid #e6e6e6;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--yg-text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.yg-reload,
+.yg-add-button {
+  border-color: #f0c400;
+  background: var(--yg-yellow);
+  color: var(--yg-heading);
+  font-weight: 500;
+}
+
+.yg-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 12px;
+  word-break: keep-all;
+  line-break: strict;
+}
+
+.yg-tab > span {
+  white-space: nowrap;
+}
+
+.yg-tab[aria-selected='true'] {
+  border-color: var(--yg-yellow);
+  background: var(--yg-yellow);
+  color: var(--yg-heading);
+  font-weight: 500;
+}
+
+.yg-panel {
+  margin-top: 16px;
+}
+
+.yg-setting {
+  margin-top: 16px;
+}
+
+.yg-setting-label {
+  margin: 0 0 8px;
+  font-weight: 500;
+}
+
+.yg-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.yg-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--yg-text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.yg-choice > span {
+  white-space: nowrap;
+}
+
+.yg-choice[aria-checked='true'] {
+  border-color: var(--yg-yellow);
+  background: var(--yg-yellow);
+  color: var(--yg-heading);
+  font-weight: 500;
+}
+
+/* 気分は、選んだときに中身の色で区別する。文字の「選択中」も残す */
+.yg-choice[data-mood='light'] {
+  border-color: #8fceb0;
+}
+
+.yg-choice[data-mood='light'][aria-checked='true'] {
+  border-color: #8fceb0;
+  background: #d8f3dc;
+  color: #14532d;
+}
+
+.yg-choice[data-mood='lightHearty'] {
+  border-color: #e0a15a;
+}
+
+.yg-choice[data-mood='lightHearty'][aria-checked='true'] {
+  border-color: #e0a15a;
+  background: #ffe0b8;
+  color: #5c3b00;
+}
+
+.yg-choice[data-mood='cozy'] {
+  border-color: #e7a8b8;
+}
+
+.yg-choice[data-mood='cozy'][aria-checked='true'] {
+  border-color: #e7a8b8;
+  background: #f8d5de;
+  color: #7a2942;
+}
+
+.yg-choice[data-mood='rich'] {
+  border-color: #7c4a32;
+}
+
+.yg-choice[data-mood='rich'][aria-checked='true'] {
+  border-color: #7c4a32;
+  background: #7c4a32;
+  color: #fff;
+}
+
+.yg-choice[data-mood='punch'] {
+  border-color: #c2410c;
+}
+
+.yg-choice[data-mood='punch'][aria-checked='true'] {
+  border-color: #c2410c;
+  background: #c2410c;
+  color: #fff;
+}
+
+.yg-choice[data-mood] > span:first-child {
+  white-space: normal;
+  text-align: center;
+}
+
+.yg-today {
+  padding: 12px 14px;
+  border: 1px solid #f3e7b0;
+  border-radius: 12px;
+  background: #fffbeb;
+}
+
+.yg-course,
+.yg-block {
+  margin-top: 36px;
+}
+
+.yg-course {
+  scroll-margin-top: 24px;
+}
+
+.yg-course-head {
+  margin-bottom: 4px;
+}
+
+.yg-course h3,
+.yg-block h3 {
+  font-size: 1.25rem;
+}
+
+.yg-course h3 {
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  scroll-margin-top: 24px;
+}
+
+.yg-course h3:focus {
+  outline: none;
+}
+
+.yg-course h3:focus-visible {
+  outline: 2px solid var(--yg-ink);
+  outline-offset: 4px;
+}
+
+.yg-course-lead {
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.yg-extra-label,
+.yg-group h4 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.yg-group {
+  margin-top: 20px;
+}
+
+.yg-choices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@container (min-width: 560px) {
+  .yg-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 860px) {
+  .yg-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.yg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 10px;
+  border: 1px solid var(--yg-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(34, 34, 34, 0.04);
+}
+
+.yg-card.is-selected {
+  border-color: #e6c200;
+  background: #fffbeb;
+}
+
+.yg-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #f6f6f6;
+}
+
+.yg-dish {
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.yg-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.yg-open-label {
+  color: var(--yg-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.yg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(34, 34, 34, 0.45);
+}
+
+.yg-dialog {
+  width: min(560px, 100%);
+  max-height: min(640px, calc(100vh - 32px));
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid var(--yg-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(34, 34, 34, 0.12);
+  color: var(--yg-text);
+}
+
+.yg-dialog:focus {
+  outline: none;
+}
+
+.yg-dialog:focus-visible {
+  outline: 2px solid var(--yg-ink);
+  outline-offset: 2px;
+}
+
+.yg-recipe h4,
+.yg-recipe p {
+  margin-top: 16px;
+}
+
+.case-study-section .yg .yg-recipe ol,
+.yg .yg-recipe ol,
+.case-study-section .yg .yg-recipe ul,
+.yg .yg-recipe ul {
+  margin: 8px 0 0;
+  padding-left: 1.4em;
+}
+
+.case-study-section .yg .yg-recipe ol,
+.yg .yg-recipe ol {
+  list-style: decimal;
+}
+
+.case-study-section .yg .yg-recipe ul,
+.yg .yg-recipe ul {
+  list-style: disc;
+}
+
+.case-study-section .yg .yg-recipe li + li,
+.yg .yg-recipe li + li {
+  margin-top: 0.55em;
+}
+
+.yg-recipe .yg-add-button {
+  margin-top: 20px;
+}
+
+.yg-minutes,
+.yg-card-note,
+.yg-picked {
+  margin: 0;
+}
+
+.yg-minutes {
+  color: #777;
+}
+
+.yg-picked {
+  min-height: 1.6em;
+  color: var(--yg-ink);
+  font-weight: 500;
+}
+
+.yg-select,
+.yg-favorite {
+  width: 100%;
+}
+
+.yg-select[aria-pressed='true'] {
+  border-color: #f0c400;
+  background: var(--yg-yellow);
+  color: var(--yg-heading);
+  font-weight: 500;
+}
+
+.yg-favorite[aria-pressed='true'] {
+  border-color: #f0d56a;
+  background: #fff8dc;
+  color: var(--yg-heading);
+}
+
+.yg-tab:focus-visible,
+.yg-select:focus-visible,
+.yg-favorite:focus-visible,
+.yg-delete:focus-visible,
+.yg-add-button:focus-visible,
+.yg-reset-button:focus-visible,
+.yg-reload:focus-visible,
+.yg-choice:focus-visible,
+.yg-open:focus-visible,
+.yg-add-input:focus-visible {
+  outline: 2px solid var(--yg-ink);
+  outline-offset: 2px;
+}
+
+.yg-list {
+  margin-top: 8px;
+}
+
+.yg-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--yg-line);
+}
+
+.yg-line-name {
+  flex: 1 1 9rem;
+  font-size: 1rem;
+}
+
+.yg-line-qty {
+  color: #555;
+  font-size: 1rem;
+}
+
+.yg-delete {
+  flex: 0 0 auto;
+  background: #fff;
+}
+
+.yg-add {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.yg-add-label {
+  font-weight: 500;
+}
+
+.yg-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.yg-add-input {
+  flex: 1 1 12rem;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--yg-text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.yg-error {
+  margin: 0;
+  color: #9b1c1c;
+  font-weight: 500;
+}
+
+.yg-empty {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--yg-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.yg-title-row .yg-reset-button {
+  flex: 0 0 auto;
+}
+
+.yg-reset-button.is-confirm {
+  border-color: #9b1c1c;
+  background: #9b1c1c;
+  color: #fff;
+  font-weight: 500;
+}
+
+.yg-footnote {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--yg-line);
+  color: #666;
+}
+
+#yg-shopping {
+  scroll-margin-top: 24px;
+}

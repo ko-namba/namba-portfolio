@@ -5,13 +5,19 @@ import Coding from './sections/Coding'
 import Other from './sections/Other'
 import About from './sections/About'
 import CaseStudyGomiBiyori from './sections/CaseStudyGomiBiyori'
-import { parseLocation } from './routes'
+import CaseStudyYoruGohan from './sections/CaseStudyYoruGohan'
+import { parseLocation, type CaseStudyId } from './routes'
 import './App.css'
 
 const titles: Record<PageId, string> = {
   coding: 'Namba Koki Portfolio',
   other: 'その他の制作 | Namba Koki Portfolio',
   about: 'About | Namba Koki Portfolio',
+}
+
+const caseStudyTitles: Record<CaseStudyId, string> = {
+  'gomi-biyori': 'ごみ日和 | Namba Koki Portfolio',
+  'yoru-gohan': 'yoru-Gohan | Namba Koki Portfolio',
 }
 
 function App() {
@@ -24,10 +30,9 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.title =
-      location.caseStudy === 'gomi-biyori'
-        ? 'ごみ日和 | Namba Koki Portfolio'
-        : titles[location.page]
+    document.title = location.caseStudy
+      ? caseStudyTitles[location.caseStudy]
+      : titles[location.page]
   }, [location])
 
   return (
@@ -36,6 +41,8 @@ function App() {
       <main className="app">
         {location.caseStudy === 'gomi-biyori' ? (
           <CaseStudyGomiBiyori />
+        ) : location.caseStudy === 'yoru-gohan' ? (
+          <CaseStudyYoruGohan />
         ) : (
           <>
             {location.page === 'coding' && <Coding />}

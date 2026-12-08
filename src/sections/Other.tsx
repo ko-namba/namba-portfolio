@@ -11,7 +11,7 @@ function Other() {
         <h1 className="coding-title">その他の制作</h1>
         <p className="coding-period">制作実績</p>
         <div className="coding-lead">
-          <p>個人で公開しているWebアプリと、UXのケーススタディです。</p>
+          <p>公開アプリと、自分で考えて作った画面のケーススタディです。</p>
           <p>家計簿アプリは TypeScript と React で、画面からデータの保存まで作っています。</p>
         </div>
         <p className="coding-note">
