@@ -13,9 +13,6 @@ function About() {
         <p>制作会社で、デザイナーのカンプをもとにしたLPの実装と、公開後の改修・運用をしています。</p>
         <p>担当している技術は HTML / CSS / JavaScript です。WordPress や Movable Type の更新も行っています。</p>
         <p>余白や、先に読ませる情報の順番など、紙の制作で身につけた判断を画面の実装にも使っています。</p>
-        <p className="about-keep">公開アプリと、自分で考えて作った画面のケーススタディです。</p>
-        <p className="about-keep">家計簿アプリは TypeScript と React で、画面からデータの保存まで作っています。</p>
-        <p className="about-keep">ほかに、ごみ日和と yoru-Gohan の画面も自分で考えて作りました。</p>
       </div>
 
       <div className="about-block">
