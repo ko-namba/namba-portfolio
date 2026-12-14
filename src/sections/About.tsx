@@ -17,7 +17,7 @@ function About() {
 
       <div className="about-body">
         <p>
-          カンプは忠実に写しています。<span className="keep-phrase">PCとスマホの間</span>で、カンプにない画面は<span className="keep-phrase">自分で組んで</span>、<span className="keep-phrase">確認してもらっています</span>。
+          カンプを忠実に再現することを心がけています。カンプにない画面は、DTPオペレーターの経験を活かして実装しています。
         </p>
         <p>
           担当している技術は HTML / CSS / JavaScript です。公開後の修正と、WordPress や Movable

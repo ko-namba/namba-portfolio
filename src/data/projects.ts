@@ -1,3 +1,8 @@
+/** 折り返しで割らない語句にする */
+function phrase(text: string) {
+  return [...text].join('\u2060')
+}
+
 /** 1作品のデータの形 */
 export interface Project {
   id: number
@@ -96,7 +101,8 @@ export const projects: Project[] = [
     id: 4,
     title: 'ミールキット',
     label: '公開LP',
-    contribution: '',
+    contribution:
+      `週替わりメニューは毎週更新する想定だったので、${phrase('その部分')}は${phrase('コンポーネントにして')}更新しやすくしました。いつ本番へ上げても、${phrase('指定した時刻')}に切り替わるようにしています。`,
     url: 'https://maikuru.coop-kobe.net/mealkit/',
     image: '/works/mealkit.jpg',
     category: 'web',
