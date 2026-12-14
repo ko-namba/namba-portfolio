@@ -9,9 +9,9 @@ function CaseStudyYoruGohan() {
   return (
     <article className="case-study case-study-yoru">
       <a className="case-study-back" href={pathFor('other')} onClick={onLinkClick}>
-        ← Other に戻る
+        ← 自分で設計した画面へ
       </a>
-      <span className="case-study-label">UX Prototype</span>
+      <span className="case-study-label">画面設計・実装</span>
       <MarkdownDocument source={source} slots={{ app: <YoruGohanPrototype /> }} />
     </article>
   )

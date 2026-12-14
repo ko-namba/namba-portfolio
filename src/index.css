@@ -42,8 +42,10 @@ body {
   font-size: 15px;
   line-height: 1.8;
   color: var(--color-text);
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+  word-break: normal;
+  word-break: auto-phrase;
+  line-break: strict;
+  overflow-wrap: break-word;
   background:
     radial-gradient(ellipse 80% 50% at 10% -10%, #fff6ea 0%, transparent 55%),
     radial-gradient(ellipse 70% 40% at 100% 0%, #f3f1ec 0%, transparent 50%),

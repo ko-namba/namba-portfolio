@@ -51,15 +51,33 @@ function CaseStudyGomiBiyori() {
   return (
     <article className="case-study">
       <a className="case-study-back" href={pathFor('other')} onClick={onLinkClick}>
-        ← Other に戻る
+        ← 自分で設計した画面へ
       </a>
 
       <header className="case-study-hero">
-        <span className="case-study-label">UX Case Study</span>
+        <span className="case-study-label">画面設計</span>
         <h1 className="case-study-title">ごみ日和</h1>
         <p className="case-study-lead">
-          実家を出て初めてゴミ出しをする人が、覚えようと頑張らなくてもゴミをためずに暮らせるWebアプリのデザインケーススタディです。
+          実家を出て、初めてゴミ出しをする人向けのWebアプリです。覚えようと頑張らなくても、ゴミをためずに暮らせるように画面を設計しました。
         </p>
+        <ul className="case-study-meta">
+          <li>
+            <span className="label">課題</span>
+            <span>初めてゴミ出しをする人が、月に1〜2回のゴミを忘れ、部屋にためてしまう。</span>
+          </li>
+          <li>
+            <span className="label">やったこと</span>
+            <span>競合4つとレビュー27件から、開かなくても分かる画面を設計した。</span>
+          </li>
+          <li>
+            <span className="label">今回の範囲</span>
+            <span>調査、課題、画面デザインまで。人に触ってもらう検証と実装は、範囲に入れていない。</span>
+          </li>
+          <li>
+            <span className="label">見てほしい判断</span>
+            <span>アカウント登録をしない。出し忘れを責めない。建物のルールで通知を変える。</span>
+          </li>
+        </ul>
         <ul className="case-study-meta">
           <li>
             <span className="label">役割</span>
@@ -67,7 +85,7 @@ function CaseStudyGomiBiyori() {
           </li>
           <li>
             <span className="label">期間</span>
-            <span>2026年10月〜</span>
+            <span>2026年10月</span>
           </li>
           <li>
             <span className="label">ツール</span>
@@ -75,7 +93,7 @@ function CaseStudyGomiBiyori() {
           </li>
           <li>
             <span className="label">対象</span>
-            <span>デザインは架空の市「桜市」。実装時は実在する市の公開データを使う予定</span>
+            <span>デザインは架空の市「桜市」。実在の住所は使っていません</span>
           </li>
           <li>
             <span className="label">形態</span>
@@ -404,15 +422,10 @@ function CaseStudyGomiBiyori() {
       </section>
 
       <section className="case-study-section">
-        <h2>検証と次の課題</h2>
-        <p className="case-study-note">
-          ユーザビリティテストはこれから実施予定です。家族や友人にプロトタイプを触ってもらい、初回設定と収集後のホームで迷う点がないかを確認します。
+        <h2>今回の範囲</h2>
+        <p>
+          調査、課題の定義、画面デザインまでが、このケーススタディの範囲です。人に触ってもらう検証、Webアプリとしての実装、Figmaプロトタイプの公開は、範囲に入れていません。
         </p>
-        <ul>
-          <li>実在のユーザーへのインタビュー</li>
-          <li>Webアプリとしての実装（ホーム画面への追加と通知）</li>
-          <li>Figmaプロトタイプの公開</li>
-        </ul>
       </section>
 
       <section className="case-study-section">

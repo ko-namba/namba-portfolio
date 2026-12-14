@@ -3,8 +3,10 @@ export interface Project {
   id: number
   title: string
   label: string
-  /** 自分が担当した内容 */
+  /** 自分が担当した内容。空ならカードに出さない */
   contribution: string
+  /** 公開LPの一覧で、担当内容を見せる代表作 */
+  detailed?: boolean
   /** 外部サイトのURL（ケーススタディのときは省略可） */
   url?: string
   /** 内部ケーススタディのID（あるとカードからページへ移動） */
@@ -21,8 +23,8 @@ export const projects: Project[] = [
   {
     id: 11,
     title: 'yoru-Gohan',
-    label: 'UX Prototype',
-    contribution: '課題整理から画面まで自分で制作。主菜・副菜・汁物、作り方、買い物リスト',
+    label: '画面設計・実装',
+    contribution: '曜日ごとに主菜・副菜・汁物を選ぶと、買い物リストが1つになる。その場で操作できる',
     caseStudyId: 'yoru-gohan',
     image: '/works/yoru-gohan/thumb.jpg',
     category: 'other',
@@ -30,8 +32,8 @@ export const projects: Project[] = [
   {
     id: 7,
     title: 'ごみ日和',
-    label: 'UX Case Study',
-    contribution: '調査、課題整理、画面デザインまで自分で制作',
+    label: '画面設計',
+    contribution: '調査から画面デザインまで。登録を求めず、出し忘れを責めない',
     caseStudyId: 'gomi-biyori',
     image: '/works/gomi-biyori/thumb.jpg',
     category: 'other',
@@ -39,8 +41,9 @@ export const projects: Project[] = [
   {
     id: 1,
     title: 'MoneyMind',
-    label: 'AI App',
-    contribution: '画面、API、データベースまで一人で実装して公開',
+    label: '公開アプリ',
+    contribution:
+      '「ランチ500円」と書くと、金額とカテゴリに分けて記録する。Next.jsで画面、保存、文章の読み取りまで一人で実装して公開',
     url: 'https://moneymind-ai-zeta.vercel.app',
     image: '/works/moneymind.jpg',
     githubUrl: 'https://github.com/ko-namba/moneymind-ai',
@@ -49,8 +52,9 @@ export const projects: Project[] = [
   {
     id: 8,
     title: 'クレリライフ（ご葬儀）',
-    label: 'LP',
-    contribution: 'カンプを実装。費用・不安・声へのページ内移動とスマホ表示',
+    label: '公開LP',
+    contribution: 'カンプを実装。費用・不安・声へのページ内移動と、スマホ表示',
+    detailed: true,
     url: 'https://www.cleri-net.or.jp/cleri-life/sougi/',
     image: '/works/sougi.jpg',
     category: 'web',
@@ -58,8 +62,9 @@ export const projects: Project[] = [
   {
     id: 9,
     title: 'クレリライフ（相続税）',
-    label: 'LP',
-    contribution: 'カンプを実装。項目ごとのページ内移動とスマホ表示',
+    label: '公開LP',
+    contribution: 'カンプを実装。項目ごとのページ内移動と、スマホ表示',
+    detailed: true,
     url: 'https://www.cleri-net.or.jp/cleri-life/souzokuzei/',
     image: '/works/souzokuzei.jpg',
     category: 'web',
@@ -67,8 +72,9 @@ export const projects: Project[] = [
   {
     id: 10,
     title: 'デバンダス.net',
-    label: 'LP',
-    contribution: 'カンプを実装。登録・依頼の導線、質問の開閉、スマホ表示',
+    label: '公開LP',
+    contribution: 'カンプを実装。登録と依頼の2つの導線、質問の開閉、スマホ表示',
+    detailed: true,
     url: 'https://kumikatsu.kobe.coop/debandas/',
     image: '/works/debandas.jpg',
     category: 'web',
@@ -76,8 +82,8 @@ export const projects: Project[] = [
   {
     id: 2,
     title: '平和を未来へつなぐメッセージ',
-    label: 'LP',
-    contribution: 'カンプを HTML / CSS / JavaScript で実装。スマホ表示まで対応',
+    label: '公開LP',
+    contribution: '',
     url: 'https://kumikatsu.kobe.coop/heiwavoice/',
     image: '/works/heiwavoice.jpg',
     category: 'web',
@@ -85,8 +91,8 @@ export const projects: Project[] = [
   {
     id: 3,
     title: 'こどもの100か月',
-    label: 'LP',
-    contribution: 'カンプを HTML / CSS / JavaScript で実装。スマホ表示まで対応',
+    label: '公開LP',
+    contribution: '',
     url: 'https://www.kobe.coop.or.jp/special/100months/',
     image: '/works/100months.jpg',
     category: 'web',
@@ -94,8 +100,8 @@ export const projects: Project[] = [
   {
     id: 4,
     title: 'ミールキット',
-    label: 'LP',
-    contribution: 'カンプを HTML / CSS / JavaScript で実装。スマホ表示まで対応',
+    label: '公開LP',
+    contribution: '',
     url: 'https://maikuru.coop-kobe.net/mealkit/',
     image: '/works/mealkit.jpg',
     category: 'web',
@@ -103,8 +109,8 @@ export const projects: Project[] = [
   {
     id: 5,
     title: 'クレリライフ（納骨）',
-    label: 'LP',
-    contribution: 'カンプを HTML / CSS / JavaScript で実装。スマホ表示まで対応',
+    label: '公開LP',
+    contribution: '',
     url: 'https://www.cleri-net.or.jp/cleri-life/noukotsu/',
     image: '/works/noukotsu.jpg',
     category: 'web',
@@ -112,10 +118,18 @@ export const projects: Project[] = [
   {
     id: 6,
     title: 'クレリライフ（家族葬）',
-    label: 'LP',
-    contribution: 'カンプを HTML / CSS / JavaScript で実装。スマホ表示まで対応',
+    label: '公開LP',
+    contribution: '',
     url: 'https://www.cleri-net.or.jp/cleri-life/family-funeral/',
     image: '/works/family-funeral.jpg',
     category: 'web',
   },
 ]
+
+/** プロフィールの先頭で見せる作品。公開LP、画面設計、操作できる試作 */
+const spotlightOrder = [10, 7, 11]
+
+export const spotlightProjects = spotlightOrder.flatMap((id) => {
+  const found = projects.find((project) => project.id === id)
+  return found ? [found] : []
+})

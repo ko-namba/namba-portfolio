@@ -23,8 +23,11 @@ function ProjectCard({ project }: Props) {
         )}
       </span>
       <span className="coding-card-meta">
+        <span className="coding-card-kind">{project.label}</span>
         <span className="coding-card-title">{project.title}</span>
-        <span className="coding-card-label">{project.contribution}</span>
+        {project.contribution ? (
+          <span className="coding-card-label">{project.contribution}</span>
+        ) : null}
       </span>
     </>
   )

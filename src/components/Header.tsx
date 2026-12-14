@@ -6,9 +6,9 @@ import './Header.css'
 export type PageId = 'coding' | 'other' | 'about'
 
 const navItems: { id: PageId; label: string }[] = [
-  { id: 'coding', label: 'Coding' },
-  { id: 'other', label: 'Other' },
-  { id: 'about', label: 'About me' },
+  { id: 'about', label: 'プロフィール' },
+  { id: 'coding', label: '公開したLP' },
+  { id: 'other', label: '自分で設計した画面' },
 ]
 
 interface HeaderProps {
@@ -33,7 +33,7 @@ function Header({ currentPage }: HeaderProps) {
   return (
     <header className="header">
       <div className="header-inner">
-        <a className="header-logo" href={pathFor('coding')} onClick={go}>
+        <a className="header-logo" href={pathFor('about')} onClick={go}>
           <span className="header-logo-main">NAMBA KOKI</span>
           <span className="header-logo-sub">portfolio</span>
         </a>

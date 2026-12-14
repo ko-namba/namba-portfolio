@@ -1,18 +1,46 @@
+import { spotlightProjects } from '../data/projects'
+import ProjectCard from '../components/ProjectCard'
 import { onLinkClick, pathFor } from '../routes'
 import './About.css'
+import './Coding.css'
 
 function About() {
   return (
     <section className="about" id="about">
       <h1 className="about-name">難波 昂輝</h1>
       <p className="about-role">
-        公開されているWeb画面を実装し、自分で考えたアプリと画面も作っています
+        制作会社で、デザイナーのカンプを公開ページにする実装を担当しています。
+      </p>
+      <p className="about-career">
+        DTPオペレーターを3年担当したあと、Webコーダー・プログラマーを1年から現在まで担当しています。
       </p>
 
       <div className="about-body">
-        <p>制作会社で、デザイナーのカンプをもとにしたLPの実装と、公開後の改修・運用をしています。</p>
-        <p>担当している技術は HTML / CSS / JavaScript です。WordPress や Movable Type の更新も行っています。</p>
-        <p>余白や、先に読ませる情報の順番など、紙の制作で身につけた判断を画面の実装にも使っています。</p>
+        <p>
+          担当している技術は HTML / CSS / JavaScript です。公開後の修正と、WordPress や Movable
+          Type の更新も行っています。
+        </p>
+        <p>
+          余白や、先に読ませる情報の順番など、紙の制作で身につけた判断を、画面の実装にも使っています。
+        </p>
+        <p>個人では、課題の整理から画面まで自分で作り、TypeScript と React で動かせます。</p>
+      </div>
+
+      <div className="about-block about-spotlight">
+        <h2 className="about-heading">見てほしい3件</h2>
+        <ul className="coding-list">
+          {spotlightProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </ul>
+        <p className="about-link-row about-more">
+          <a className="about-link" href={pathFor('coding')} onClick={onLinkClick}>
+            公開したLP一覧
+          </a>
+          <a className="about-link" href={pathFor('other')} onClick={onLinkClick}>
+            自分で設計した画面の一覧
+          </a>
+        </p>
       </div>
 
       <div className="about-block">
@@ -28,11 +56,11 @@ function About() {
           </li>
           <li>
             <span className="about-list-label">CMS</span>
-            <span className="about-list-text">WordPress / Movable Type / PHP</span>
+            <span className="about-list-text">WordPress / Movable Type の更新</span>
           </li>
           <li>
             <span className="about-list-label">個人開発</span>
-            <span className="about-list-text">TypeScript / React / Next.js</span>
+            <span className="about-list-text">TypeScript / React。Next.js は MoneyMind</span>
           </li>
           <li>
             <span className="about-list-label">デザインの理解</span>
@@ -42,15 +70,12 @@ function About() {
             <span className="about-list-label">資格</span>
             <span className="about-list-text">色彩検定2級・UC級</span>
           </li>
-          <li>
-            <span className="about-list-label">個人制作物</span>
-            <span className="about-list-text">ごみ日和 / yoru-Gohan / MoneyMind</span>
-          </li>
         </ul>
       </div>
 
       <div className="about-block">
-        <h2 className="about-heading">リンク</h2>
+        <h2 className="about-heading">連絡</h2>
+        <p className="about-note">公開しているコードは GitHub にまとめています。</p>
         <p className="about-link-row">
           <a
             className="about-link"
@@ -67,20 +92,6 @@ function About() {
             rel="noopener noreferrer"
           >
             AI家計簿アプリ「MoneyMind」
-          </a>
-          <a
-            className="about-link"
-            href={pathFor('other', 'gomi-biyori')}
-            onClick={onLinkClick}
-          >
-            ごみ日和 ケーススタディ
-          </a>
-          <a
-            className="about-link"
-            href={pathFor('other', 'yoru-gohan')}
-            onClick={onLinkClick}
-          >
-            yoru-Gohan ケーススタディ
           </a>
         </p>
       </div>

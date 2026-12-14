@@ -57,13 +57,19 @@
   padding: 0;
   list-style: none;
   font-size: 0.88rem;
-  color: var(--color-muted);
+  color: var(--color-text);
 }
 
 .case-study-meta li {
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  gap: 8px;
+  gap: 2px;
+}
+
+@media (min-width: 640px) {
+  .case-study-meta li {
+    grid-template-columns: 9rem 1fr;
+    gap: 12px;
+  }
 }
 
 .case-study-meta dt,

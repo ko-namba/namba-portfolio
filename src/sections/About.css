@@ -12,11 +12,19 @@
 }
 
 .about-role {
-  margin-top: 10px;
+  margin-top: 12px;
+  max-width: 40rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+.about-career {
+  margin-top: 8px;
+  max-width: 40rem;
   font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--color-muted);
-  text-wrap: balance;
+  line-height: 1.75;
 }
 
 .about-body {
@@ -36,6 +44,20 @@
   padding-top: 28px;
   max-width: 40rem;
   border-top: 1px solid var(--color-line);
+}
+
+.about-spotlight {
+  max-width: none;
+}
+
+.about-more {
+  margin-top: 28px;
+}
+
+.about-note {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.8;
 }
 
 .about-heading {
@@ -65,7 +87,7 @@
 
 .about-list-text {
   font-size: 0.95rem;
-  white-space: nowrap;
+  line-height: 1.7;
 }
 
 .about-link-row {

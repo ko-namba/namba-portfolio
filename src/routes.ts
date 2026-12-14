@@ -12,7 +12,7 @@ export interface LocationState {
 
 /** 古い #about 形式だけを、ファイルとして配れるパスへ載せ替える */
 const legacyPaths: Record<string, string> = Object.fromEntries(
-  sitePages.map((item) => [item.legacy, item.path]),
+  sitePages.flatMap((item) => (item.legacy ? [[item.legacy, item.path]] : [])),
 )
 
 /** 許可したパスだけ移動する。移動したときは true（画面の描画はしない） */
@@ -28,7 +28,7 @@ export function parseLocation(): LocationState {
   const raw = window.location.pathname.replace(/^\/+|\/+$/g, '')
   const path = raw === '' ? '/' : `/${raw}`
   const found = sitePages.find((item) => item.path === path)
-  if (!found) return { page: 'coding', caseStudy: null }
+  if (!found) return { page: 'about', caseStudy: null }
   return { page: found.page, caseStudy: found.caseStudy }
 }
 
@@ -41,8 +41,8 @@ export function titleFor(location: LocationState): string {
 
 export function pathFor(page: PageId, caseStudy?: CaseStudyId | null) {
   if (caseStudy) return `/works/${caseStudy}`
-  if (page === 'coding') return '/'
-  return `/${page}`
+  const found = sitePages.find((item) => item.page === page && item.caseStudy === null)
+  return found?.path ?? '/'
 }
 
 export function navigate(path: string) {
