@@ -56,8 +56,7 @@ export const projects: Project[] = [
     id: 8,
     title: 'クレリライフ（ご葬儀）',
     label: '公開LP',
-    contribution:
-      `突然の別れに備えて、費用の内訳と、事前に${phrase('減らせる不安')}を説明する。基本セットと、その他の費用は${phrase('分けて並べる')}。`,
+    contribution: '',
     url: 'https://www.cleri-net.or.jp/cleri-life/sougi/',
     image: '/works/sougi.jpg',
     category: 'web',
@@ -66,8 +65,7 @@ export const projects: Project[] = [
     id: 9,
     title: 'クレリライフ（相続税）',
     label: '公開LP',
-    contribution:
-      '誰が相続人か、税がいくらか、不動産の評価を順に説明する。控除額は、人数ごとの表で見せる。',
+    contribution: '',
     url: 'https://www.cleri-net.or.jp/cleri-life/souzokuzei/',
     image: '/works/souzokuzei.jpg',
     category: 'web',
@@ -116,8 +114,7 @@ export const projects: Project[] = [
     id: 5,
     title: 'クレリライフ（納骨）',
     label: '公開LP',
-    contribution:
-      `樹木葬と海帰葬を、それぞれの流れで説明する。樹木葬は京都の3つの寺院、海帰葬は乗船から${phrase('散骨までの順')}。`,
+    contribution: '',
     url: 'https://www.cleri-net.or.jp/cleri-life/noukotsu/',
     image: '/works/noukotsu.jpg',
     category: 'web',
@@ -126,8 +123,7 @@ export const projects: Project[] = [
     id: 6,
     title: 'クレリライフ（家族葬）',
     label: '公開LP',
-    contribution:
-      `家族葬を選ぶ人の割合と、${phrase('メリット・デメリット')}を説明する。スタッフの言葉と、参列した人の${phrase('声も載せている')}。`,
+    contribution: '',
     url: 'https://www.cleri-net.or.jp/cleri-life/family-funeral/',
     image: '/works/family-funeral.jpg',
     category: 'web',
