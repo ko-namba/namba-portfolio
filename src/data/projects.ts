@@ -93,7 +93,8 @@ export const projects: Project[] = [
     id: 3,
     title: 'こどもの100か月',
     label: '公開LP',
-    contribution: '',
+    contribution:
+      `誕生前から8歳まで、5つのタブで中身を切り替える。選んだタブだけ、${phrase('幅と文字が大きくなる')}。`,
     url: 'https://www.kobe.coop.or.jp/special/100months/',
     image: '/works/100months.jpg',
     category: 'web',
