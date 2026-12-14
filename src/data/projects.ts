@@ -5,8 +5,6 @@ export interface Project {
   label: string
   /** 自分が担当した内容。空ならカードに出さない */
   contribution: string
-  /** 公開LPの一覧で、担当内容を見せる代表作 */
-  detailed?: boolean
   /** 外部サイトのURL（ケーススタディのときは省略可） */
   url?: string
   /** 内部ケーススタディのID（あるとカードからページへ移動） */
@@ -54,7 +52,6 @@ export const projects: Project[] = [
     title: 'クレリライフ（ご葬儀）',
     label: '公開LP',
     contribution: 'カンプを実装。費用・不安・声へのページ内移動と、スマホ表示',
-    detailed: true,
     url: 'https://www.cleri-net.or.jp/cleri-life/sougi/',
     image: '/works/sougi.jpg',
     category: 'web',
@@ -64,7 +61,6 @@ export const projects: Project[] = [
     title: 'クレリライフ（相続税）',
     label: '公開LP',
     contribution: 'カンプを実装。項目ごとのページ内移動と、スマホ表示',
-    detailed: true,
     url: 'https://www.cleri-net.or.jp/cleri-life/souzokuzei/',
     image: '/works/souzokuzei.jpg',
     category: 'web',
@@ -74,7 +70,6 @@ export const projects: Project[] = [
     title: 'デバンダス.net',
     label: '公開LP',
     contribution: 'カンプを実装。登録と依頼の2つの導線、質問の開閉、スマホ表示',
-    detailed: true,
     url: 'https://kumikatsu.kobe.coop/debandas/',
     image: '/works/debandas.jpg',
     category: 'web',
