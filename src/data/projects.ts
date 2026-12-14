@@ -83,7 +83,8 @@ export const projects: Project[] = [
     id: 2,
     title: '平和を未来へつなぐメッセージ',
     label: '公開LP',
-    contribution: '',
+    contribution:
+      `431件のメッセージは、最初は一部だけ表示する。${phrase('はみ出した')}文だけ全文を開き、${phrase('背景は20種類を繰り返す')}。`,
     url: 'https://kumikatsu.kobe.coop/heiwavoice/',
     image: '/works/heiwavoice.jpg',
     category: 'web',
