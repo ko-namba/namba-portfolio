@@ -57,6 +57,11 @@ body.is-scroll-locked {
   overflow: hidden;
 }
 
+/* ひとまとまりの語句は、途中で改行しない */
+.keep-phrase {
+  white-space: nowrap;
+}
+
 #root {
   min-height: 100svh;
   display: flex;
