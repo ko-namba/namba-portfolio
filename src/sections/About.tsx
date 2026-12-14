@@ -17,6 +17,9 @@ function About() {
 
       <div className="about-body">
         <p>
+          カンプにある画面は忠実に実装しています。カンプにない、PCとスマホの間の幅は、自分で実装して確認してもらっています。
+        </p>
+        <p>
           担当している技術は HTML / CSS / JavaScript です。公開後の修正と、WordPress や Movable
           Type の更新も行っています。
         </p>
