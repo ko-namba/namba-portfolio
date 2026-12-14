@@ -4,10 +4,7 @@ import './index.css'
 import App from './App.tsx'
 import { redirectLegacyHash } from './routes'
 
-const legacyHash = window.location.hash.replace(/^#\/?/, '')
-if (legacyHash) {
-  redirectLegacyHash()
-} else {
+if (!redirectLegacyHash()) {
   const root = document.getElementById('root')!
   const app = (
     <StrictMode>

@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { trapTab } from '../dialogFocus'
 import { onLinkClick, pathFor } from '../routes'
+import { lockScroll } from '../scrollLock'
 import './CaseStudyGomiBiyori.css'
 
 const IMG = '/works/gomi-biyori'
@@ -25,16 +27,23 @@ type LightboxItem = { src: string; caption: string }
 
 function CaseStudyGomiBiyori() {
   const [lightbox, setLightbox] = useState<LightboxItem | null>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!lightbox) return
+    const unlock = lockScroll()
+    const dialog = dialogRef.current
+    dialog?.querySelector<HTMLElement>('button')?.focus()
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setLightbox(null)
+      if (event.key === 'Escape') {
+        setLightbox(null)
+        return
+      }
+      trapTab(event, dialog)
     }
-    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKeyDown)
     return () => {
-      document.body.style.overflow = ''
+      unlock()
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [lightbox])
@@ -420,6 +429,7 @@ function CaseStudyGomiBiyori() {
 
       {lightbox && (
         <div
+          ref={dialogRef}
           className="case-study-lightbox"
           role="dialog"
           aria-modal="true"

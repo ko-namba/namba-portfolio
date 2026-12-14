@@ -19,10 +19,7 @@ function ProjectCard({ project }: Props) {
             loading="lazy"
           />
         ) : (
-          <span
-            className="coding-card-fallback"
-            style={{ backgroundColor: project.color }}
-          />
+          <span className={`coding-card-fallback tone-${project.id}`} />
         )}
       </span>
       <span className="coding-card-meta">

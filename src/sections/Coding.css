@@ -105,7 +105,20 @@
   display: block;
   width: 100%;
   height: 100%;
+  background: var(--color-chip);
 }
+
+.coding-card-fallback.tone-11 { background: #24312b; }
+.coding-card-fallback.tone-7 { background: #3d5a47; }
+.coding-card-fallback.tone-1 { background: #2f3d36; }
+.coding-card-fallback.tone-8 { background: #f3f1ec; }
+.coding-card-fallback.tone-9 { background: #efe4d6; }
+.coding-card-fallback.tone-10 { background: #f7f6f3; }
+.coding-card-fallback.tone-2 { background: #ebe7e0; }
+.coding-card-fallback.tone-3 { background: #e2ddd4; }
+.coding-card-fallback.tone-4 { background: #2a2a2a; }
+.coding-card-fallback.tone-5 { background: #f0ece5; }
+.coding-card-fallback.tone-6 { background: #3d3a35; }
 
 .coding-card-link:hover .coding-card-image {
   transform: scale(1.03);

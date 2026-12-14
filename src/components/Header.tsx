@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import { onLinkClick, pathFor } from '../routes'
+import { lockScroll } from '../scrollLock'
 import './Header.css'
 
 export type PageId = 'coding' | 'other' | 'about'
@@ -25,10 +26,8 @@ function Header({ currentPage }: HeaderProps) {
   }
 
   useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
+    if (!isMenuOpen) return
+    return lockScroll()
   }, [isMenuOpen])
 
   return (

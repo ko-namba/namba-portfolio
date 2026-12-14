@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react'
 import type { Project } from './data/projects'
 import type { PageId } from './components/Header'
+import { sitePages } from './sitePages'
 
 export type CaseStudyId = NonNullable<Project['caseStudyId']>
 
@@ -9,24 +10,33 @@ export interface LocationState {
   caseStudy: CaseStudyId | null
 }
 
-/** 古い #about 形式のURLを、ファイルとして配れる /about に載せ替える */
-export function redirectLegacyHash() {
-  const raw = window.location.hash.replace(/^#\/?/, '')
-  if (!raw) return
-  const path = raw === 'coding' ? '/' : `/${raw}`
+/** 古い #about 形式だけを、ファイルとして配れるパスへ載せ替える */
+const legacyPaths: Record<string, string> = Object.fromEntries(
+  sitePages.map((item) => [item.legacy, item.path]),
+)
+
+/** 許可したパスだけ移動する。移動したときは true（画面の描画はしない） */
+export function redirectLegacyHash(): boolean {
+  const raw = window.location.hash.replace(/^#\/?/, '').replace(/\/+$/, '')
+  const path = legacyPaths[raw]
+  if (!path) return false
   window.location.replace(path)
+  return true
 }
 
 export function parseLocation(): LocationState {
   const raw = window.location.pathname.replace(/^\/+|\/+$/g, '')
-  if (raw === 'works/gomi-biyori' || raw === 'works/yoru-gohan') {
-    const caseStudy = raw.replace('works/', '') as CaseStudyId
-    return { page: 'other', caseStudy }
-  }
-  if (raw === 'other' || raw === 'about') {
-    return { page: raw, caseStudy: null }
-  }
-  return { page: 'coding', caseStudy: null }
+  const path = raw === '' ? '/' : `/${raw}`
+  const found = sitePages.find((item) => item.path === path)
+  if (!found) return { page: 'coding', caseStudy: null }
+  return { page: found.page, caseStudy: found.caseStudy }
+}
+
+export function titleFor(location: LocationState): string {
+  const found = sitePages.find(
+    (item) => item.page === location.page && item.caseStudy === location.caseStudy,
+  )
+  return found?.title ?? sitePages[0].title
 }
 
 export function pathFor(page: PageId, caseStudy?: CaseStudyId | null) {

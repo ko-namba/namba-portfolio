@@ -1,24 +1,13 @@
 import { useEffect, useState } from 'react'
-import Header, { type PageId } from './components/Header'
+import Header from './components/Header'
 import Footer from './components/Footer'
 import Coding from './sections/Coding'
 import Other from './sections/Other'
 import About from './sections/About'
 import CaseStudyGomiBiyori from './sections/CaseStudyGomiBiyori'
 import CaseStudyYoruGohan from './sections/CaseStudyYoruGohan'
-import { parseLocation, type CaseStudyId } from './routes'
+import { parseLocation, titleFor } from './routes'
 import './App.css'
-
-const titles: Record<PageId, string> = {
-  coding: 'Namba Koki Portfolio',
-  other: '個人制作物 | Namba Koki Portfolio',
-  about: 'About | Namba Koki Portfolio',
-}
-
-const caseStudyTitles: Record<CaseStudyId, string> = {
-  'gomi-biyori': 'ごみ日和 | Namba Koki Portfolio',
-  'yoru-gohan': 'yoru-Gohan | Namba Koki Portfolio',
-}
 
 function App() {
   const [location, setLocation] = useState(parseLocation)
@@ -30,9 +19,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.title = location.caseStudy
-      ? caseStudyTitles[location.caseStudy]
-      : titles[location.page]
+    document.title = titleFor(location)
   }, [location])
 
   return (

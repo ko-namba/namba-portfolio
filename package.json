@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender.mjs",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node --experimental-strip-types scripts/prerender.mjs",
+    "test": "node --experimental-strip-types --test scripts/yoru-gohan.test.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "capture:thumbs": "node scripts/capture-thumbs.mjs"

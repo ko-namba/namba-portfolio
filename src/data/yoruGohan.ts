@@ -555,39 +555,6 @@ export const dayChoices: Record<WeekdayId, Record<CourseId, string[]>> = {
   },
 }
 
-export const defaultSelection: MenuSelection = {
-  mon: { main: 'chicken-salt', side: 'rolled-egg', soup: 'miso' },
-  tue: { main: 'meat-udon', side: 'namul', soup: 'tonjiru' },
-  wed: { main: 'mild-curry', side: 'spinach', soup: 'wakame' },
-  thu: { main: 'curry-udon', side: 'hijiki', soup: 'miso' },
-  fri: { main: 'salmon', side: 'hiyayakko', soup: 'kakitama' },
-}
-
-/** 区分ごとの「別のメニュー」で順に入れ替える、平日5日分。1件目が最初の献立。 */
-export const menuSets: { name: string; selection: MenuSelection }[] = [
-  { name: '定番', selection: defaultSelection },
-  {
-    name: '魚多め',
-    selection: {
-      mon: { main: 'saba-miso', side: 'hijiki', soup: 'miso' },
-      tue: { main: 'salmon', side: 'spinach', soup: 'wakame' },
-      wed: { main: 'teriyaki', side: 'cabbage', soup: 'kakitama' },
-      thu: { main: 'salmon-rice', side: 'hiyayakko', soup: 'miso' },
-      fri: { main: 'ginger-pork', side: 'namul', soup: 'tonjiru' },
-    },
-  },
-  {
-    name: '煮込み',
-    selection: {
-      mon: { main: 'nikujaga', side: 'kinpira', soup: 'tonjiru' },
-      tue: { main: 'mapo-tofu', side: 'hiyayakko', soup: 'miso' },
-      wed: { main: 'mild-curry', side: 'potato-salad', soup: 'wakame' },
-      thu: { main: 'curry-udon', side: 'cabbage', soup: 'kakitama' },
-      fri: { main: 'meat-udon', side: 'namul', soup: 'miso' },
-    },
-  },
-]
-
 export type DayOffers = Record<WeekdayId, Record<CourseId, string[]>>
 
 const dishMap = new Map(dishes.map((dish) => [dish.id, dish]))
@@ -688,64 +655,6 @@ export function freshOffers(): DayOffers {
     thu: { main: [...dayChoices.thu.main], side: [...dayChoices.thu.side], soup: [...dayChoices.thu.soup] },
     fri: { main: [...dayChoices.fri.main], side: [...dayChoices.fri.side], soup: [...dayChoices.fri.soup] },
   }
-}
-
-export function sameSelection(a: MenuSelection, b: MenuSelection): boolean {
-  return weekdays.every((day) =>
-    courses.every((course) => a[day.id][course.id] === b[day.id][course.id]),
-  )
-}
-
-function offerIdsFor(
-  day: WeekdayId,
-  course: CourseId,
-  picked: string | null,
-  previousIds: string[],
-): string[] {
-  const count = dayChoices[day][course].length
-  const prev = new Set(previousIds)
-  const pool = dishes.filter((dish) => dish.course === course).map((dish) => dish.id)
-  const rest = pool.filter((id) => id !== picked)
-  const unseen = rest.filter((id) => !prev.has(id))
-  const seen = rest.filter((id) => prev.has(id))
-  const ids = [...(picked ? [picked] : []), ...unseen, ...seen].filter(
-    (id, index, list) => list.indexOf(id) === index,
-  )
-  return ids.slice(0, count)
-}
-
-/** 選んだ料理を先頭にし、前回出ていない料理を優先して候補を組み直す。 */
-export function offersForSelection(selection: MenuSelection, previous: DayOffers): DayOffers {
-  const next = freshOffers()
-  for (const day of weekdays) {
-    for (const course of courses) {
-      next[day.id][course.id] = offerIdsFor(
-        day.id,
-        course.id,
-        selection[day.id][course.id],
-        previous[day.id][course.id],
-      )
-    }
-  }
-  return next
-}
-
-/** 1つの区分だけ、候補を組み直す。ほかの区分の候補はそのまま。 */
-export function offersForCourse(
-  selection: MenuSelection,
-  previous: DayOffers,
-  course: CourseId,
-): DayOffers {
-  const next = freshOffers()
-  for (const day of weekdays) {
-    for (const item of courses) {
-      next[day.id][item.id] =
-        item.id === course
-          ? offerIdsFor(day.id, course, selection[day.id][course], previous[day.id][course])
-          : [...previous[day.id][item.id]]
-    }
-  }
-  return next
 }
 
 export function dishById(id: string): Dish {

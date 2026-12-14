@@ -14,8 +14,6 @@ export interface Project {
   /** リポジトリURL（任意） */
   githubUrl?: string
   category: 'web' | 'other'
-  color: string
-  textColor: string
 }
 
 /** 作品一覧 */
@@ -28,8 +26,6 @@ export const projects: Project[] = [
     caseStudyId: 'yoru-gohan',
     image: '/works/yoru-gohan/thumb.jpg',
     category: 'other',
-    color: '#24312b',
-    textColor: '#f6f3ec',
   },
   {
     id: 7,
@@ -39,8 +35,6 @@ export const projects: Project[] = [
     caseStudyId: 'gomi-biyori',
     image: '/works/gomi-biyori/thumb.jpg',
     category: 'other',
-    color: '#3d5a47',
-    textColor: '#f5f2eb',
   },
   {
     id: 1,
@@ -51,8 +45,6 @@ export const projects: Project[] = [
     image: '/works/moneymind.jpg',
     githubUrl: 'https://github.com/ko-namba/moneymind-ai',
     category: 'other',
-    color: '#2f3d36',
-    textColor: '#eef3f0',
   },
   {
     id: 8,
@@ -62,8 +54,6 @@ export const projects: Project[] = [
     url: 'https://www.cleri-net.or.jp/cleri-life/sougi/',
     image: '/works/sougi.jpg',
     category: 'web',
-    color: '#f3f1ec',
-    textColor: '#1f1f1f',
   },
   {
     id: 9,
@@ -73,8 +63,6 @@ export const projects: Project[] = [
     url: 'https://www.cleri-net.or.jp/cleri-life/souzokuzei/',
     image: '/works/souzokuzei.jpg',
     category: 'web',
-    color: '#efe4d6',
-    textColor: '#1f1f1f',
   },
   {
     id: 10,
@@ -84,8 +72,6 @@ export const projects: Project[] = [
     url: 'https://kumikatsu.kobe.coop/debandas/',
     image: '/works/debandas.jpg',
     category: 'web',
-    color: '#f7f6f3',
-    textColor: '#1f1f1f',
   },
   {
     id: 2,
@@ -95,8 +81,6 @@ export const projects: Project[] = [
     url: 'https://kumikatsu.kobe.coop/heiwavoice/',
     image: '/works/heiwavoice.jpg',
     category: 'web',
-    color: '#ebe7e0',
-    textColor: '#1f1f1f',
   },
   {
     id: 3,
@@ -106,8 +90,6 @@ export const projects: Project[] = [
     url: 'https://www.kobe.coop.or.jp/special/100months/',
     image: '/works/100months.jpg',
     category: 'web',
-    color: '#e2ddd4',
-    textColor: '#1f1f1f',
   },
   {
     id: 4,
@@ -117,8 +99,6 @@ export const projects: Project[] = [
     url: 'https://maikuru.coop-kobe.net/mealkit/',
     image: '/works/mealkit.jpg',
     category: 'web',
-    color: '#2a2a2a',
-    textColor: '#f7f6f3',
   },
   {
     id: 5,
@@ -128,8 +108,6 @@ export const projects: Project[] = [
     url: 'https://www.cleri-net.or.jp/cleri-life/noukotsu/',
     image: '/works/noukotsu.jpg',
     category: 'web',
-    color: '#f0ece5',
-    textColor: '#1f1f1f',
   },
   {
     id: 6,
@@ -139,7 +117,5 @@ export const projects: Project[] = [
     url: 'https://www.cleri-net.or.jp/cleri-life/family-funeral/',
     image: '/works/family-funeral.jpg',
     category: 'web',
-    color: '#3d3a35',
-    textColor: '#f7f6f3',
   },
 ]

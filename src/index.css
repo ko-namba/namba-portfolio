@@ -51,6 +51,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body.is-scroll-locked {
+  overflow: hidden;
+}
+
 #root {
   min-height: 100svh;
   display: flex;

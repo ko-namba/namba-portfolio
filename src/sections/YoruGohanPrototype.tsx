@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent } from 'react'
 import { MarkdownPlain } from '../content/markdown'
+import { trapTab } from '../dialogFocus'
 import guide from '../content/yoru-gohan-guide.md?raw'
+import { lockScroll } from '../scrollLock'
 import {
   amountLabel,
   baseServings,
@@ -13,7 +15,6 @@ import {
   freshOffers,
   freshSelection,
   knownDishIds,
-  menuSets,
   moodLabel,
   moods as moodCatalog,
   offerIdsAvoidingTaken,
@@ -38,13 +39,11 @@ import './YoruGohanPrototype.css'
 
 const STORAGE_KEY = 'yoru-gohan-plan'
 const LEGACY_FAVORITES_KEY = 'yoru-gohan-favorites'
-
-type CourseMenu = Record<CourseId, number>
+const MAX_EXTRAS = 30
 
 interface PlanState {
   selection: MenuSelection
   offers: DayOffers
-  courseMenu: CourseMenu
   removed: string[]
   extras: ExtraItem[]
   favorites: string[]
@@ -52,15 +51,10 @@ interface PlanState {
   moods: DayMoods
 }
 
-function emptyCourseMenu(): CourseMenu {
-  return { main: 0, side: 0, soup: 0 }
-}
-
 function emptyPlan(): PlanState {
   return {
     selection: freshSelection(),
     offers: freshOffers(),
-    courseMenu: emptyCourseMenu(),
     removed: [],
     extras: [],
     favorites: [],
@@ -94,7 +88,6 @@ function loadPlan(): PlanState {
     plan.moods = parseMoods(parsed.moods)
     const offers = parseOffers(parsed.offers)
     if (offers) plan.offers = offers
-    plan.courseMenu = parseCourseMenu(parsed.courseMenu, parsed.menuIndex)
     return plan
   } catch {
     return plan
@@ -118,21 +111,6 @@ function parseSelection(value: Record<string, unknown>): MenuSelection {
     }
   }
   return selection
-}
-
-function parseCourseMenu(value: unknown, legacyIndex: unknown): CourseMenu {
-  const menu = emptyCourseMenu()
-  if (typeof legacyIndex === 'number' && menuSets[legacyIndex]) {
-    menu.main = legacyIndex
-    menu.side = legacyIndex
-    menu.soup = legacyIndex
-  }
-  if (!isRecord(value)) return menu
-  for (const course of courses) {
-    const index = value[course.id]
-    if (typeof index === 'number' && menuSets[index]) menu[course.id] = index
-  }
-  return menu
 }
 
 function parseServings(value: unknown): number {
@@ -182,10 +160,11 @@ function parseOffers(value: unknown): DayOffers | null {
 function parseExtras(value: unknown[]): ExtraItem[] {
   return value.flatMap((item) => {
     if (!isRecord(item) || typeof item.id !== 'string' || typeof item.name !== 'string') return []
-    const name = item.name.trim()
-    if (!name) return []
-    return [{ id: item.id, name }]
-  })
+    const name = item.name.trim().slice(0, 80)
+    const id = item.id.slice(0, 40)
+    if (!name || !id) return []
+    return [{ id, name }]
+  }).slice(0, MAX_EXTRAS)
 }
 
 function YoruGohanPrototype() {
@@ -194,7 +173,8 @@ function YoruGohanPrototype() {
   const [ready, setReady] = useState(false)
   const [dayId, setDayId] = useState<WeekdayId>('mon')
   const [draft, setDraft] = useState('')
-  const [addError, setAddError] = useState(false)
+  const [addError, setAddError] = useState<string | null>(null)
+  const [saveFailed, setSaveFailed] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const [menuNote, setMenuNote] = useState<{ course: CourseId; text: string } | null>(null)
   const scrollTarget = useRef<string | null>(null)
@@ -208,7 +188,12 @@ function YoruGohanPrototype() {
 
   useEffect(() => {
     if (!ready) return
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(plan))
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(plan))
+      setSaveFailed(false)
+    } catch {
+      setSaveFailed(true)
+    }
   }, [plan, ready])
 
   useEffect(() => {
@@ -264,12 +249,16 @@ function YoruGohanPrototype() {
 
   function addExtra(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const name = draft.trim()
+    const name = draft.trim().slice(0, 80)
     if (!name) {
-      setAddError(true)
+      setAddError('名前を入力してください。')
       return
     }
-    setAddError(false)
+    if (extras.length >= MAX_EXTRAS) {
+      setAddError('追加は30件までです。')
+      return
+    }
+    setAddError(null)
     updatePlan({ extras: [...extras, { id: `extra-${Date.now()}`, name }] })
     setDraft('')
   }
@@ -353,7 +342,6 @@ function YoruGohanPrototype() {
     setPlan((current) => ({
       selection: freshSelection(),
       offers: freshOffers(),
-      courseMenu: emptyCourseMenu(),
       removed: [],
       extras: [],
       favorites: current.favorites,
@@ -647,8 +635,9 @@ function YoruGohanPrototype() {
               value={draft}
               onChange={(event) => {
                 setDraft(event.target.value)
-                if (addError) setAddError(false)
+                if (addError) setAddError(null)
               }}
+              maxLength={80}
               autoComplete="off"
             />
             <button type="submit" className="yg-add-button">
@@ -657,13 +646,18 @@ function YoruGohanPrototype() {
           </div>
           {addError && (
             <p className="yg-error" role="alert">
-              入力エラー：名前を入力してください。
+              入力エラー：{addError}
             </p>
           )}
         </form>
 
       </section>
 
+      {saveFailed && (
+        <p className="yg-error" role="alert">
+          このブラウザには保存できませんでした。
+        </p>
+      )}
       <p className="yg-footnote">
         料理名も分量も写真も作り方も架空です。献立とお気に入りはこのブラウザに残り、買い物リストはどこにも送信しません。
       </p>
@@ -816,10 +810,12 @@ function RecipeDialog({
   const dialogRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const unlock = lockScroll()
     const dialog = dialogRef.current
     dialog?.querySelector<HTMLElement>('button')?.focus()
     const previous = opener
     return () => {
+      unlock()
       previous?.focus()
     }
   }, [opener])
@@ -830,20 +826,7 @@ function RecipeDialog({
       onClose()
       return
     }
-    if (event.key !== 'Tab') return
-    const dialog = dialogRef.current
-    if (!dialog) return
-    const items = [...dialog.querySelectorAll<HTMLElement>('button, a[href]')]
-    const first = items[0]
-    const last = items[items.length - 1]
-    if (!first || !last) return
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault()
-      last.focus()
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault()
-      first.focus()
-    }
+    trapTab(event, dialogRef.current)
   }
 
   function onBackdrop(event: MouseEvent<HTMLDivElement>) {

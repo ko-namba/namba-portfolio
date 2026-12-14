@@ -2,28 +2,15 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
+import { sitePages } from '../src/sitePages.ts'
+
 const dist = path.resolve('dist')
-const routes = [
-  { path: '/', title: 'Namba Koki Portfolio', expect: 'Webページ（LP）制作' },
-  { path: '/other', title: '個人制作物 | Namba Koki Portfolio', expect: '個人制作物' },
-  { path: '/about', title: 'About | Namba Koki Portfolio', expect: '難波 昂輝' },
-  {
-    path: '/works/gomi-biyori',
-    title: 'ごみ日和 | Namba Koki Portfolio',
-    expect: 'ごみ日和',
-  },
-  {
-    path: '/works/yoru-gohan',
-    title: 'yoru-Gohan | Namba Koki Portfolio',
-    expect: 'yoru-Gohan',
-  },
-]
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
 const serverEntry = path.join(dist, 'server', 'entry-server.js')
 const { render } = await import(pathToFileURL(serverEntry).href)
 
-for (const route of routes) {
+for (const route of sitePages) {
   globalThis.window = {
     location: { pathname: route.path, hash: '' },
   }
