@@ -20,7 +20,7 @@ function About() {
           カンプを忠実に再現することを心がけています。カンプにない画面は、DTPオペレーターの経験を活かして実装しています。
         </p>
         <p>
-          担当している技術は HTML / CSS / JavaScript です。公開後の修正と、WordPress や Movable
+          担当している技術は HTML / CSS / <span className="keep-phrase">JavaScript / PHP</span> です。公開後の修正と、WordPress や Movable
           Type の更新も行っています。
         </p>
         <p>
@@ -55,7 +55,7 @@ function About() {
           </li>
           <li>
             <span className="about-list-label">実務の技術</span>
-            <span className="about-list-text">HTML / CSS / JavaScript</span>
+            <span className="about-list-text">HTML / CSS / JavaScript / PHP</span>
           </li>
           <li>
             <span className="about-list-label">CMS</span>
